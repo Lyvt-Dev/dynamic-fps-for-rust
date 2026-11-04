@@ -1,0 +1,5 @@
+name = "Dynamic FPS for rust"
+summary = "Reduce Horizon rendering work when unfocused, minimized or idle."
+description = "Independent native Rust mod with window-state FPS caps, responsive client updates and optional volume reduction."
+authors = ["Lyvt-Dev"]
+license = "MIT"
