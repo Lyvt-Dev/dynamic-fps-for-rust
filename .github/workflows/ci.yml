@@ -1,21 +1,15 @@
-name: Dynamic FPS for rust checks
+# Written by `cargo sunrise-mod release`, which rewrites it: edits here are replaced.
+name: Sunrise release
 on:
   push:
-  pull_request:
-permissions:
-  contents: read
+    tags: ['v*']
+permissions: {}
 jobs:
-  test:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Install Rust
-        run: rustup toolchain install 1.99.1 --profile minimal --component rustfmt --component clippy
-      - name: Test runtime
-        run: cargo +1.99.1 test --locked
-      - name: Lint runtime
-        run: cargo +1.99.1 clippy --all-targets --locked -- -D warnings
-      - name: Check formatting
-        run: rustfmt +1.99.1 --edition 2024 --check mixins/dynamic_fps_for_rust/*.rs
-      - name: Package
-        run: python3 tools/package.py
+  release:
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    uses: sunrise-org/sunrise-mods/.github/workflows/release.yml@release-v1
+    with:
+      path: .
